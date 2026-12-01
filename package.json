@@ -54,7 +54,7 @@
     "@rljson/hash": "0.0.22",
     "@rljson/is-ready": "0.0.22",
     "@rljson/json": "0.0.23",
-    "@rljson/rljson": "0.0.91",
-    "@rljson/validate": "0.0.17"
+    "@rljson/rljson": "0.0.92",
+    "@rljson/validate": "0.0.18"
   }
 }
