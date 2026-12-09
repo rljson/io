@@ -133,6 +133,33 @@ describe('IoTools', () => {
     });
   });
 
+  describe('initRevisionsTable()', () => {
+    it('gives the revisions table an optional version column', async () => {
+      const cfg = await ioTools.tableCfg('revisions');
+      const version = cfg.columns.find((column) => column.key === 'version');
+      expect(version?.type).toBe('number');
+    });
+
+    it('accepts revisions with and without a version', async () => {
+      const revision = {
+        table: 'catalogs',
+        predecessor: 'p',
+        successor: 's',
+        timestamp: 1,
+        id: 'velora',
+      };
+      await ioTools.io.write({
+        data: {
+          revisions: {
+            _type: 'revisions',
+            _data: [revision, { ...revision, version: 2 }],
+          },
+        } as any,
+      });
+      expect(await ioTools.io.rowCount('revisions')).toBe(2);
+    });
+  });
+
   describe('tableCfg(table)', () => {
     it('should return the configuration of a given table', async () => {
       const tableCfg = hip(exampleTableCfg());

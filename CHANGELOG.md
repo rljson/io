@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### A version column on the revisions table
+
+- The `revisions` table every store creates has an optional column
+  `version` (number): the version of the successor. Revisions without it
+  stay valid; a store with the old table is extended when it opens.
+
 ### Built on the newest `@rljson` packages
 
 - `@rljson/validate` is the newest

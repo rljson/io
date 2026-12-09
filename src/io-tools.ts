@@ -146,6 +146,12 @@ export class IoTools {
           titleShort: 'ID',
           titleLong: 'Revision ID',
         },
+        {
+          key: 'version',
+          type: 'number',
+          titleShort: 'Version',
+          titleLong: 'Version of the Successor',
+        },
       ],
     };
 

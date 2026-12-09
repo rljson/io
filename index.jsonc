@@ -32,6 +32,7 @@
     // "<repo-b>": "why / API"
     "usedBy": {
       "db": "Io, IoMem: storage; Socket: Connector transport",
+      "uploader": "Io, IoTools.tableCfgs; IoMem, createSocketPair in its example; the revisions table with version",
       "server": "Io, IoMulti, IoPeer, IoPeerBridge, IoServer, IoMem",
       "fs-agent": "IoMem, createSocketPair: client/server setup",
       "mongo-agent": "test: IoMem, IoMulti",
