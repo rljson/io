@@ -7,6 +7,14 @@
 - The `revisions` table every store creates has an optional column
   `version` (number): the version of the successor. Revisions without it
   stay valid; a store with the old table is extended when it opens.
+### Tests before the build, not inside it
+
+- `pnpm run build` runs the tests through `prebuild` instead of starting
+  with `pnpm test`. `gg do publish` runs the tests itself, only where the
+  checks have not passed for the released state, builds with
+  `--config.enable-pre-post-scripts=false` and uploads with
+  `--ignore-scripts`, so a release no longer runs the whole test suite a
+  second time after the merge.
 
 ### Built on the newest `@rljson` packages
 

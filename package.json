@@ -1,6 +1,6 @@
 {
   "name": "@rljson/io",
-  "version": "0.0.92",
+  "version": "0.0.93",
   "packageManager": "pnpm@11.10.0+sha512.0b7f8b98060031904c017e3a41eb187a16d40eeb829b95c4f8cb03681761fc4ab53dd219115b9b447f4dce1a05a214764461e7d3703392a9f32f9511ce8c86c8",
   "description": "Low level interface for reading and writing RLJSON data",
   "homepage": "https://github.com/rljson/io",
@@ -21,7 +21,8 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "pnpm test && pnpm vite build && tsc && node scripts/copy-readme-to-dist.js && node scripts/copy-file.js src/example.ts dist/src && node scripts/deploy-conformance-tests.js",
+    "prebuild": "pnpm run test",
+    "build": "pnpm vite build && tsc && node scripts/copy-readme-to-dist.js && node scripts/copy-file.js src/example.ts dist/src && node scripts/deploy-conformance-tests.js",
     "test": "pnpm vitest run --coverage --no-file-parallelism --run && pnpm run lint",
     "prepublishOnly": "pnpm run build",
     "lint": "tsc --noEmit && pnpm eslint",
@@ -51,10 +52,10 @@
     "vitest-dom": "^0.1.1"
   },
   "dependencies": {
-    "@rljson/hash": "0.0.22",
+    "@rljson/hash": "0.0.23",
     "@rljson/is-ready": "0.0.22",
     "@rljson/json": "0.0.23",
     "@rljson/rljson": "0.0.92",
-    "@rljson/validate": "0.0.19"
+    "@rljson/validate": "0.0.20"
   }
 }
