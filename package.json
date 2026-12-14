@@ -21,7 +21,8 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "pnpm test && pnpm vite build && tsc && node scripts/copy-readme-to-dist.js && node scripts/copy-file.js src/example.ts dist/src && node scripts/deploy-conformance-tests.js",
+    "prebuild": "pnpm run test",
+    "build": "pnpm vite build && tsc && node scripts/copy-readme-to-dist.js && node scripts/copy-file.js src/example.ts dist/src && node scripts/deploy-conformance-tests.js",
     "test": "pnpm vitest run --coverage --no-file-parallelism --run && pnpm run lint",
     "prepublishOnly": "pnpm run build",
     "lint": "tsc --noEmit && pnpm eslint",
